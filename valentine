@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Vanshika ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+  color:#c9184a;
+  text-align:center;
+  overflow-x:hidden;
+}
+.hidden{display:none}
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:25px;
+  max-width:420px;
+  width:100%;
+  box-shadow:0 25px 50px rgba(0,0,0,.15);
+}
+h1{margin-bottom:10px}
+input,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ffb3c6;
+  margin:10px 0;
+}
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:1rem;
+}
+.yes{background:#ff4d6d;color:#fff}
+.no{background:#adb5bd;color:#fff}
+.buttons{display:flex;gap:15px;justify-content:center;margin-top:15px}
+
+.music-btn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  border-radius:50%;
+  padding:10px;
+  border:none;
+  background:#ff4d6d;
+  color:#fff;
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:float 6s linear infinite;
+  opacity:.7;
+}
+@keyframes float{
+  to{transform:translateY(-120vh)}
+}
+@keyframes fly{
+  to{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+
+.envelopes div{
+  background:#ffccd5;
+  padding:15px;
+  border-radius:15px;
+  margin:10px;
+  cursor:pointer;
+}
+
+img{
+  width:100%;
+  border-radius:15px;
+  margin:15px 0;
+}
+.gallery img{margin-bottom:10px}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="MUSIC_URL_HERE" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- FLOATING HEARTS -->
+<script>
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*20+15+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+<!-- LOCK SCREEN -->
+<div class="container" id="lock">
+  <div class="card">
+    <h1>🔒 Private Space</h1>
+    <p>Only for Vanshika ❤️</p>
+    <input type="password" id="pass" placeholder="Enter secret code">
+    <button class="yes" onclick="unlock()">Unlock 💖</button>
+    <p id="lockMsg"></p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container hidden" id="main">
+  <div class="card">
+    <h1>Vanshika 💕</h1>
+    <h2>Will you be my Valentine?</h2>
+    <div class="buttons">
+      <button class="yes" onclick="yes()">Yes 💖</button>
+      <button class="no" id="noBtn" onclick="no()">No 🙈</button>
+    </div>
+    <p id="noMsg"></p>
+  </div>
+</div>
+
+<!-- YES PAGE -->
+<div class="container hidden" id="yesPage">
+  <div class="card">
+    <h1>I knew you’d say yes, Vanshika 😘</h1>
+    <img src="KISS_GIF_URL">
+    <p>Thank you for being my Valentine ❤️</p>
+
+    <div class="envelopes">
+      <div onclick="openDay('🌹 Rose Day','You color my world just by being in it ❤️')">🌹 Rose Day</div>
+      <div onclick="openDay('💍 Propose Day','I choose you. Today and always ❤️')">💍 Propose Day</div>
+      <div onclick="openDay('🍫 Chocolate Day','Life with you is sweeter than chocolate 😌')">🍫 Chocolate Day</div>
+      <div onclick="openDay('🧸 Teddy Day','I wish I could hug you forever 🤗')">🧸 Teddy Day</div>
+      <div onclick="openDay('🤞 Promise Day','I promise to always choose you ❤️')">🤞 Promise Day</div>
+      <div onclick="openDay('🤗 Hug Day','Your hugs fix everything 🥹')">🤗 Hug Day</div>
+      <div onclick="openDay('💋 Kiss Day','Every kiss feels like magic 😘')">💋 Kiss Day</div>
+    </div>
+
+    <h2>Our Memories 📸</h2>
+    <div class="gallery">
+      <img src="https://via.placeholder.com/300x200">
+      <img src="https://via.placeholder.com/300x200">
+    </div>
+
+    <h2>💌 A Secret for You</h2>
+    <textarea placeholder="Write something only Vanshika will ever read..."></textarea>
+
+    <a class="yes" style="display:inline-block;margin-top:15px"
+       href="https://wa.me/?text=I%20just%20said%20YES%20to%20the%20cutest%20Valentine%20proposal%20ever%20❤️"
+       target="_blank">Share on WhatsApp 💚</a>
+  </div>
+</div>
+
+<!-- LETTER PAGE -->
+<div class="container hidden" id="letter">
+  <div class="card">
+    <h1 id="dayTitle"></h1>
+    <p id="dayText"></p>
+    <button class="yes" onclick="back()">Back 💕</button>
+  </div>
+</div>
+
+<script>
+let noCount=0;
+const msgs=[
+  "Come on Vanshika 😘",
+  "Think again 💕",
+  "Don’t break my heart 💔",
+  "You know the answer ❤️"
+];
+
+function unlock(){
+  if(document.getElementById("pass").value==="vanshika"){
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+  } else {
+    document.getElementById("lockMsg").innerText="Wrong code 😝";
+  }
+}
+
+function no(){
+  document.getElementById("noMsg").innerText=msgs[Math.min(noCount,msgs.length-1)];
+  document.getElementById("noBtn").style.transform=`scale(${1-noCount*0.15})`;
+  document.querySelector(".yes").style.transform=`scale(${1+noCount*0.1})`;
+  noCount++;
+}
+
+function yes(){
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("yesPage").classList.remove("hidden");
+
+  for(let i=0;i<40;i++){
+    const h=document.createElement("div");
+    h.innerText="💖";
+    h.style.position="fixed";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="100vh";
+    h.style.fontSize=Math.random()*25+15+"px";
+    h.style.animation="fly 3s linear";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+function openDay(title,text){
+  document.getElementById("yesPage").classList.add("hidden");
+  document.getElementById("letter").classList.remove("hidden");
+  document.getElementById("dayTitle").innerText=title;
+  document.getElementById("dayText").innerText=text;
+}
+
+function back(){
+  document.getElementById("letter").classList.add("hidden");
+  document.getElementById("yesPage").classList.remove("hidden");
+}
+
+function toggleMusic(){
+  const m=document.getElementById("bgMusic");
+  m.paused?m.play():m.pause();
+}
+
+document.addEventListener("click",()=>{
+  const m=document.getElementById("bgMusic");
+  if(m.paused) m.play();
+});
+</script>
+
+</body>
+</html>
